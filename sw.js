@@ -1,4 +1,4 @@
-const FILES=["app.js","scan.js","index.html","style.css","mark.svg","pdf.min.mjs","pdf.worker.min.mjs"],VERSION='d502affc256205bc';
+const FILES=["app.js","scan.js","index.html","style.css","mark.svg","pdf.min.mjs","pdf.worker.min.mjs"],VERSION='ee1235d01f6ead28';
 // Cache only the static build manifest, never arbitrary requests or user files.
 const prefix = `ttoktak-b20:${self.registration.scope}:`
 const name = prefix + VERSION

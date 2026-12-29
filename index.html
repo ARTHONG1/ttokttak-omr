@@ -16,120 +16,143 @@
   <body>
     <header>
       <div class="bar wrap">
-        <img src="./mark.svg" alt="" width="38" height="38" /><strong data-t="brand"></strong
-        ><small>BETA</small><span class="grow"></span
+        <img src="./mark.svg" alt="" width="34" height="34" /><strong data-t="brand"></strong>
+        <span class="grow"></span
         ><select id="lang"></select>
       </div>
     </header>
     <main class="wrap">
-      <div class="bar privacy"><span data-t="local"></span><span id="offline"></span></div>
       <section id="setup" class="columns">
         <div class="card">
           <div class="bar">
             <h1 data-t="setup"></h1>
-            <button id="importKey" data-t="importKey"></button
-            ><input hidden type="file" accept=".json" id="config" />
+            <button class="quiet" id="importKey" data-t="importKey"></button>
+            <input hidden type="file" accept=".json" id="config" />
           </div>
-          <label data-t="title" for="title"></label
-          ><input
+          <label for="title" data-t="title"></label>
+          <input
             id="title"
             maxlength="48"
             autocomplete="off"
             spellcheck="false"
             placeholder="OMR · 01"
           />
-          <div class="template">
-            <div class="fields">
-              <label
-                ><span data-t="questions"></span
-                ><select id="questions"></select
-              ></label>
-              <label
-                ><span data-t="options"></span
-                ><select id="choices"></select
-              ></label>
-            </div>
-            <div id="presets" dir="ltr"></div>
-            <div class="bar">
-              <small id="summary"></small><a href="#preview" data-t="sheet"></a>
-            </div>
+          <div class="fields">
+            <label
+              ><span data-t="questions"></span
+              ><select id="questions"></select
+            ></label>
+            <label
+              ><span data-t="options"></span
+              ><select id="choices"></select
+            ></label>
           </div>
           <div class="keyLabel bar">
-            <label for="key" data-t="key"></label><small id="progress"></small>
+            <label for="key" data-t="enterKey"></label
+            ><output id="progress" for="key" dir="ltr"></output>
           </div>
-          <input
-            id="key"
-            maxlength="150"
-            dir="ltr"
-            autocomplete="off"
-            inputmode="numeric"
-            placeholder="12345 12345 12345 12345"
-          />
+          <div class="entry">
+            <input
+              id="key"
+              maxlength="150"
+              dir="ltr"
+              autocomplete="off"
+              inputmode="numeric"
+              aria-describedby="issue"
+            />
+            <button id="undo">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 5h12v14H9l-7-7z M12 9l6 6m0-6-6 6" />
+              </svg>
+            </button>
+          </div>
           <p id="issue" class="warn" role="status"></p>
-          <div id="keyGrid" class="grid" dir="ltr"></div>
-          <div class="actions">
-            <button id="demo" data-t="demo"></button
-            ><button class="primary" id="lock" data-t="lock" disabled></button>
+          <div id="pad" dir="ltr"></div>
+          <details id="byQuestion">
+            <summary data-t="byQuestion"></summary>
+            <div id="keyGrid" class="grid" dir="ltr"></div>
+          </details>
+          <button class="primary" id="lock" disabled>
+            <span data-t="lock"></span
+            ><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></svg>
+          </button>
+          <div class="bar extras">
+            <button id="demo" data-t="demo" class="quiet"></button
+            ><a href="#preview" data-t="previewSheet"></a>
           </div>
         </div>
         <aside class="paper">
-          <div class="bar"><b data-t="sheet"></b><small id="paperSize"></small></div>
+          <div class="bar">
+            <b data-t="previewSheet"></b><small id="paperSize" dir="ltr"></small>
+          </div>
           <canvas id="preview" tabindex="-1"></canvas
           ><a href="#questions" data-t="editTemplate"></a>
-          <p data-t="print"></p>
         </aside>
       </section>
       <section hidden id="work">
-        <div class="bar">
+        <div class="bar workTitle">
           <h1 id="heading"></h1>
-          <button data-t="clear" id="clear"></button>
+          <button data-t="clear" id="clear" class="quiet"></button>
         </div>
-        <div class="columns">
-          <aside>
-            <div class="card scan">
-              <h2 data-t="scan"></h2>
-              <div class="actions">
-                <button class="primary" id="camera" data-t="camera"></button
-                ><button id="choose" data-t="files"></button>
-              </div>
-              <input
-                hidden
-                type="file"
-                id="files"
-                multiple
-                accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/avif,application/pdf"
-              />
-              <div class="bar">
-                <output id="busy"></output><button id="cancel" hidden data-t="cancel"></button>
-              </div>
-              <div id="errors" role="alert"></div>
-              <hr />
-              <div class="bar"><b data-t="key"></b><small id="code"></small></div>
+        <div id="workspace" class="columns">
+          <aside class="card scan">
+            <h2 data-t="scan"></h2>
+            <div class="actions capture">
+              <button id="camera">
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path
+                    d="M3 6h4l2-3h6l2 3h4a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Z"
+                  />
+                  <circle cx="12" cy="13" r="4" /></svg
+                ><span data-t="camera"></span>
+              </button>
+              <button id="choose">
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M3 18v3h18v-3M12 16V3m-6 6 6-6 6 6" /></svg
+                ><span data-t="files"></span>
+              </button>
+            </div>
+            <input
+              hidden
+              type="file"
+              id="files"
+              multiple
+              accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/avif,application/pdf"
+            />
+            <div class="bar">
+              <output id="busy"></output><button id="cancel" hidden data-t="cancel"></button>
+            </div>
+            <div id="errors" role="alert"></div>
+            <div class="links">
+              <button id="sheet" data-t="sheetPdf"></button>
+              <button id="exportKey" data-t="exportKey"></button>
+              <button id="samples" data-t="samples"></button>
+            </div>
+            <details id="examDetails">
+              <summary data-t="examInfo"></summary>
+              <div class="bar"><b data-t="key"></b><small id="code" dir="ltr"></small></div>
               <p id="format"></p>
               <p dir="ltr" id="locked"></p>
               <button id="editTemplate" data-t="editTemplate"></button>
-              <div class="links">
-                <button data-t="sheet" id="sheet"></button
-                ><button id="samples" data-t="samples"></button
-                ><button id="exportKey" data-t="exportKey"></button>
-              </div>
-            </div>
-            <p class="hint" data-t="volatile"></p>
+            </details>
           </aside>
-          <div class="card">
+          <div hidden id="results" class="card">
             <div class="bar">
               <h2 data-t="results"></h2>
-              <button id="csv" disabled>CSV ↓</button>
+              <button id="csv" disabled data-t="saveResults"></button>
             </div>
-            <div class="stats">
+            <div class="stats" aria-live="polite">
               <div><span data-t="confirmed"></span><b id="confirmed">0</b></div>
               <div><span data-t="pending"></span><b id="pending">0</b></div>
               <div><span data-t="average"></span><b id="average">—</b></div>
             </div>
+            <button id="reviewNext" hidden></button>
+            <p class="hint" data-t="volatile"></p>
             <div id="list"></div>
           </div>
         </div>
       </section>
+      <footer class="bar privacy"><span data-t="local"></span><span id="offline"></span></footer>
     </main>
     <dialog id="cam">
       <div class="bar">
