@@ -8,7 +8,7 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src blob:; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
     />
-    <title>B20 · OMR</title>
+    <title>OMR</title>
     <link rel="icon" href="./mark.svg" />
     <link rel="stylesheet" href="./style.css" />
     <script type="module" src="./app.js"></script>
@@ -38,17 +38,34 @@
             spellcheck="false"
             placeholder="OMR · 01"
           />
+          <div class="template">
+            <div class="fields">
+              <label
+                ><span data-t="questions"></span
+                ><select id="questions"></select
+              ></label>
+              <label
+                ><span data-t="options"></span
+                ><select id="choices"></select
+              ></label>
+            </div>
+            <div id="presets" dir="ltr"></div>
+            <div class="bar">
+              <small id="summary"></small><a href="#preview" data-t="sheet"></a>
+            </div>
+          </div>
           <div class="keyLabel bar">
             <label for="key" data-t="key"></label><small id="progress"></small>
           </div>
           <input
             id="key"
-            maxlength="40"
+            maxlength="150"
             dir="ltr"
             autocomplete="off"
             inputmode="numeric"
             placeholder="12345 12345 12345 12345"
           />
+          <p id="issue" class="warn" role="status"></p>
           <div id="keyGrid" class="grid" dir="ltr"></div>
           <div class="actions">
             <button id="demo" data-t="demo"></button
@@ -56,8 +73,9 @@
           </div>
         </div>
         <aside class="paper">
-          <div class="bar"><b data-t="sheet"></b><small>A4 · B20</small></div>
-          <canvas id="preview"></canvas>
+          <div class="bar"><b data-t="sheet"></b><small id="paperSize"></small></div>
+          <canvas id="preview" tabindex="-1"></canvas
+          ><a href="#questions" data-t="editTemplate"></a>
           <p data-t="print"></p>
         </aside>
       </section>
@@ -87,7 +105,9 @@
               <div id="errors" role="alert"></div>
               <hr />
               <div class="bar"><b data-t="key"></b><small id="code"></small></div>
+              <p id="format"></p>
               <p dir="ltr" id="locked"></p>
+              <button id="editTemplate" data-t="editTemplate"></button>
               <div class="links">
                 <button data-t="sheet" id="sheet"></button
                 ><button id="samples" data-t="samples"></button
