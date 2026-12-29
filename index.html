@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src blob:; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>B20 · OMR</title>
+    <link rel="icon" href="./mark.svg" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="bar wrap">
+        <img src="./mark.svg" alt="" width="38" height="38" /><strong data-t="brand"></strong
+        ><small>BETA</small><span class="grow"></span
+        ><select id="lang"></select>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="bar privacy"><span data-t="local"></span><span id="offline"></span></div>
+      <section id="setup" class="columns">
+        <div class="card">
+          <div class="bar">
+            <h1 data-t="setup"></h1>
+            <button id="importKey" data-t="importKey"></button
+            ><input hidden type="file" accept=".json" id="config" />
+          </div>
+          <label data-t="title" for="title"></label
+          ><input
+            id="title"
+            maxlength="48"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="OMR · 01"
+          />
+          <div class="keyLabel bar">
+            <label for="key" data-t="key"></label><small id="progress"></small>
+          </div>
+          <input
+            id="key"
+            maxlength="40"
+            dir="ltr"
+            autocomplete="off"
+            inputmode="numeric"
+            placeholder="12345 12345 12345 12345"
+          />
+          <div id="keyGrid" class="grid" dir="ltr"></div>
+          <div class="actions">
+            <button id="demo" data-t="demo"></button
+            ><button class="primary" id="lock" data-t="lock" disabled></button>
+          </div>
+        </div>
+        <aside class="paper">
+          <div class="bar"><b data-t="sheet"></b><small>A4 · B20</small></div>
+          <canvas id="preview"></canvas>
+          <p data-t="print"></p>
+        </aside>
+      </section>
+      <section hidden id="work">
+        <div class="bar">
+          <h1 id="heading"></h1>
+          <button data-t="clear" id="clear"></button>
+        </div>
+        <div class="columns">
+          <aside>
+            <div class="card scan">
+              <h2 data-t="scan"></h2>
+              <div class="actions">
+                <button class="primary" id="camera" data-t="camera"></button
+                ><button id="choose" data-t="files"></button>
+              </div>
+              <input
+                hidden
+                type="file"
+                id="files"
+                multiple
+                accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/avif,application/pdf"
+              />
+              <div class="bar">
+                <output id="busy"></output><button id="cancel" hidden data-t="cancel"></button>
+              </div>
+              <div id="errors" role="alert"></div>
+              <hr />
+              <div class="bar"><b data-t="key"></b><small id="code"></small></div>
+              <p dir="ltr" id="locked"></p>
+              <div class="links">
+                <button data-t="sheet" id="sheet"></button
+                ><button id="samples" data-t="samples"></button
+                ><button id="exportKey" data-t="exportKey"></button>
+              </div>
+            </div>
+            <p class="hint" data-t="volatile"></p>
+          </aside>
+          <div class="card">
+            <div class="bar">
+              <h2 data-t="results"></h2>
+              <button id="csv" disabled>CSV ↓</button>
+            </div>
+            <div class="stats">
+              <div><span data-t="confirmed"></span><b id="confirmed">0</b></div>
+              <div><span data-t="pending"></span><b id="pending">0</b></div>
+              <div><span data-t="average"></span><b id="average">—</b></div>
+            </div>
+            <div id="list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <dialog id="cam">
+      <div class="bar">
+        <h2 data-t="camera"></h2>
+        <button data-t="close" data-close></button>
+      </div>
+      <video playsinline muted></video>
+      <p id="status" role="status"></p>
+      <div class="actions">
+        <label><input type="checkbox" id="auto" checked /> <span data-t="auto"></span></label
+        ><button class="primary" id="snap"></button>
+      </div>
+    </dialog>
+    <dialog id="review">
+      <div class="bar">
+        <h2 data-t="review"></h2>
+        <button data-t="close" data-close></button>
+      </div>
+      <div class="reviewLayout">
+        <div>
+          <canvas id="crop" width="560" height="600"></canvas>
+          <p id="source"></p>
+        </div>
+        <div>
+          <label for="student" data-t="id"></label
+          ><input
+            id="student"
+            inputmode="numeric"
+            autocomplete="off"
+            maxlength="2"
+            placeholder="01–99"
+          />
+          <p class="warn" id="warning"></p>
+          <div class="grid" id="answers" dir="ltr"></div>
+        </div>
+      </div>
+      <div class="bar bottom">
+        <button class="danger" id="remove" data-t="remove"></button
+        ><button class="primary" id="save" data-t="save"></button>
+      </div>
+    </dialog>
+  </body>
+</html>
