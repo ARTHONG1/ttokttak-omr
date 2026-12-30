@@ -1,5 +1,5 @@
 const prefix = `omr2:${self.registration.scope}:`
-const current = prefix + 'b0ef614d2c50119cf339c484a1e3c3af40738acb5117356008d642f4eb0c04a5'
+const current = prefix + '8f4618ecbac09d5847e313b8a04abb8522dcd93dc4ec7fbc49442aab1a53c707'
 const assets = ['index.html', 'main.js', 'main.css', 'scan.js', 'pdf.min.mjs', 'pdf.worker.min.mjs']
 const urls = assets.map((path) => new URL(path, self.registration.scope).href)
 
